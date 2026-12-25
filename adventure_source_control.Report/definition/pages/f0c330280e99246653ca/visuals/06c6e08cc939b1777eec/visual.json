@@ -84,20 +84,6 @@
               },
               "queryRef": "Measure Table.return rate",
               "nativeQueryRef": "return rate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measure Table"
-                    }
-                  },
-                  "Property": "na sales"
-                }
-              },
-              "queryRef": "Measure Table.na sales",
-              "nativeQueryRef": "na sales"
             }
           ]
         }
