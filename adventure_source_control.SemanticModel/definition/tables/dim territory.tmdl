@@ -1,0 +1,68 @@
+table 'dim territory'
+	lineageTag: 60917625-846c-4078-bea4-d4d91ed231e7
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e128c2d-f83b-4e8f-8665-63aee82b6e25
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 21913023-bb36-4bc6-bf39-aa53c0bceb23
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 9f3faa45-526d-4604-8575-6a8327247acb
+		dataCategory: County
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: cbf6a825-94d0-4b81-86b3-7c7196debf2d
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Continent Hierarchy'
+		lineageTag: 44afaca2-3226-4a01-a6cc-3f4b390ba90a
+
+		level Continent
+			lineageTag: 288a50ee-495f-40d4-adfa-fb69a72a78c4
+			column: Continent
+
+		level Country
+			lineageTag: bf04e179-00a0-45b6-bfe5-c2a339af3237
+			column: Country
+
+		level Region
+			lineageTag: e71d1f77-2f26-4ba8-94d3-4e08ca428660
+			column: Region
+
+	partition 'dim territory' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\saiyy\Downloads\PowerBi-Course\AdventureWorks Raw Data\AdventureWorks Territory Lookup.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Continent", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

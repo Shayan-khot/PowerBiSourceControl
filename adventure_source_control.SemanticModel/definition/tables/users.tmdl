@@ -1,0 +1,38 @@
+table users
+	lineageTag: 94a5afaa-a758-4f43-a284-d49c70477b25
+
+	column email
+		dataType: string
+		lineageTag: 9442c3cc-a28b-4327-a9b9-452becb2e84a
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: 83085376-8b2c-4824-9e02-d5463eaeb052
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: e52152c3-4a03-4553-8cad-1ebb0444ec46
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition users = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bcw5CoAwEEDRq8jU4hlcerEPFnEcddBkJAmint6li1j95vGVgv0489FoXjIUAymUPJO/22jkgRHaVIHuMDKVmFUs2fDAWlyYksKQY9Qvx62P+SJhYjt+rr0fIlYgkvfimH627QU=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [email = _t, CategoryName = _t, Continent = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"email", type text}, {"CategoryName", type text}, {"Continent", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

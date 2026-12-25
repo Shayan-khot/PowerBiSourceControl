@@ -1,0 +1,27 @@
+role Dynamic_Continent_Category
+	modelPermission: read
+
+	tablePermission 'dim category' = ```
+			var user = USERPRINCIPALNAME()
+			var categories = 
+			SELECTCOLUMNS(
+			    FILTER(users,users[email] = user),
+			    "accesscategories",users[CategoryName]
+			)
+			RETURN
+			'dim category'[CategoryName] in categories
+			```
+
+	tablePermission 'dim territory' = ```
+			var user = USERPRINCIPALNAME()
+			var allowed = 
+			SELECTCOLUMNS(
+			FILTER(users,
+			users[email] = user),
+			"allowedvalues", users[Continent])
+			RETURN
+			'dim territory'[Continent] in allowed
+			```
+
+	annotation PBI_Id = 5903eee68ada4869a1c6ab4e5092e942
+

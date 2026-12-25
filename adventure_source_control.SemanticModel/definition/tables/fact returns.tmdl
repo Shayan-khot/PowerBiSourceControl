@@ -1,0 +1,70 @@
+table 'fact returns'
+	lineageTag: 156f2b87-c5d0-402c-9e3e-97819b0bb539
+
+	column ReturnDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 4360b48a-dcd0-4d7f-b7dd-de5f20294e5f
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c843989b-9211-4e0a-a8ae-d782e700a1e9
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1f08df6-3389-4a28-8ed9-3a781609542d
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 83d04027-f10b-4c78-8d87-6b49bfa5d2f1
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent = RELATED('dim territory'[Continent])
+		lineageTag: aa5f8f25-b119-4402-af80-afd3c2c45837
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fact returns' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\saiyy\Downloads\PowerBi-Course\AdventureWorks Raw Data\AdventureWorks Returns Data.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReturnDate", type date}, {"TerritoryKey", Int64.Type}, {"ProductKey", Int64.Type}, {"ReturnQuantity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

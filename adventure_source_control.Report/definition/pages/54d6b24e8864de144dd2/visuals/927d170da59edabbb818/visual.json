@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "927d170da59edabbb818",
+  "position": {
+    "x": 179.76046499941373,
+    "y": 196.22707248027606,
+    "z": 0,
+    "height": 279.93232717465958,
+    "width": 279.93232717465958,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "countrysales"
+                    }
+                  },
+                  "Property": "EmpID"
+                }
+              },
+              "queryRef": "countrysales.EmpID",
+              "nativeQueryRef": "EmpID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "countrysales"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "countrysales.Country",
+              "nativeQueryRef": "Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "countrysales"
+                    }
+                  },
+                  "Property": "Sales"
+                }
+              },
+              "queryRef": "countrysales.Sales",
+              "nativeQueryRef": "Sales"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

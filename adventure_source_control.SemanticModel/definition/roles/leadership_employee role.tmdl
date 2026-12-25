@@ -1,0 +1,16 @@
+role 'leadership_employee role'
+	modelPermission: read
+
+	tablePermission countrysales = ```
+			var users = USERPRINCIPALNAME()
+			var regions = 
+			SELECTCOLUMNS(
+			    FILTER(emplyees,
+			    emplyees[Email] = users),
+			    "country",emplyees[Country])
+			RETURN
+			countrysales[Country] in regions
+			```
+
+	annotation PBI_Id = 76aa4ed7fe0748bb955281507623e0fb
+

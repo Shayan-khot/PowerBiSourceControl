@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "bd881d529b908315ad8a",
+  "position": {
+    "x": 598.2867384713312,
+    "y": 425.3873599222768,
+    "z": 1000,
+    "height": 149.5716846178328,
+    "width": 300.51558652573749,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Practice Measures"
+                    }
+                  },
+                  "Property": "Not Purchased in Last 6 monmth"
+                }
+              },
+              "queryRef": "Measure Table.Not Purchased in Last 6 monmth",
+              "nativeQueryRef": "Not Purchased in Last 6 monmth"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Practice Measures"
+                  }
+                },
+                "Property": "Not Purchased in Last 6 monmth"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

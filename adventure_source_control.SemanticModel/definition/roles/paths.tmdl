@@ -1,0 +1,11 @@
+role paths
+	modelPermission: read
+
+	tablePermission emplyees =
+			PATHCONTAINS(PATH(emplyees[EmpID],emplyees[ManagerID]),
+			MAXX(FILTER(
+			    emplyees,emplyees[Email] = USERPRINCIPALNAME()),emplyees[EmpID])
+			)
+
+	annotation PBI_Id = 65c8bdb667744e2791892c65a1ec76e8
+

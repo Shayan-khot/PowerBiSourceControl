@@ -1,0 +1,40 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim calendar","dim customer","dim category","dim products","dim subcategory","fact returns","fact sales","AdventureWorks Sales Data 2024","AdventureWorks Sales Data 2025","dim territory","users","emplyees","countrysales","Table","Table (2)","Practice Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'dim calendar'
+ref table 'dim customer'
+ref table 'dim category'
+ref table 'dim products'
+ref table 'dim subcategory'
+ref table 'fact returns'
+ref table 'fact sales'
+ref table 'AdventureWorks Sales Data 2024'
+ref table 'AdventureWorks Sales Data 2025'
+ref table 'dim territory'
+ref table 'Measure Table'
+ref table Agg
+ref table users
+ref table emplyees
+ref table countrysales
+ref table Table
+ref table 'Table (2)'
+ref table 'product subset'
+ref table 'Practice Measures'
+
+ref role Dynamic_Continent_Category
+ref role paths
+ref role 'leadership_employee role'
+
+ref cultureInfo en-US
+

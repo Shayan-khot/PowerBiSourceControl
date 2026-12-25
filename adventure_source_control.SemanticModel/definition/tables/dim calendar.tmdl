@@ -1,0 +1,96 @@
+table 'dim calendar'
+	lineageTag: 4da916db-a46e-4069-9f2d-dc038b5b917f
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 193ac665-7387-4077-b673-311b02b224fa
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EoMon = EOMONTH('dim calendar'[date],0)
+		formatString: General Date
+		lineageTag: 3c199622-52cf-4c50-bb22-73da17643aef
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column year = YEAR('dim calendar'[date])
+		formatString: 0
+		lineageTag: bd7023d6-d35c-48d1-8e76-32876407fea7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 2cb2fdd1-6660-4b87-851a-a43e1e427e9e
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4cad6fcb-b9b0-46eb-af35-e47792526440
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start of Week'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1a4d141d-32e9-4583-b836-f3f0d01fd5d4
+		summarizeBy: none
+		sourceColumn: Start of Week
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 18935e53-0e53-4b2e-a4c6-d3658ff47c02
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Quarter'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fd3cb130-0e73-4e88-a2f5-1f3d468d9a1b
+		summarizeBy: none
+		sourceColumn: Start of Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'dim calendar' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\saiyy\Downloads\PowerBi-Course\AdventureWorks Raw Data\AdventureWorks Calendar Lookup.csv"),[Delimiter=",", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}}),
+				    #"Inserted Month Name" = Table.AddColumn(#"Changed Type", "Month Name", each Date.MonthName([date]), type text),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Inserted Month Name", "Start of Month", each Date.StartOfMonth([date]), type date),
+				    #"Inserted Start of Week" = Table.AddColumn(#"Inserted Start of Month", "Start of Week", each Date.StartOfWeek([date]), type date),
+				    #"Inserted Day Name" = Table.AddColumn(#"Inserted Start of Week", "Day Name", each Date.DayOfWeekName([date]), type text),
+				    #"Inserted Start of Quarter" = Table.AddColumn(#"Inserted Day Name", "Start of Quarter", each Date.StartOfQuarter([date]), type date)
+				in
+				    #"Inserted Start of Quarter"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

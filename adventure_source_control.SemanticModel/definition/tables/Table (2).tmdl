@@ -1,0 +1,35 @@
+table 'Table (2)'
+	lineageTag: d4e0a288-d611-4667-933d-50bf69c11612
+
+	column Column1
+		dataType: string
+		lineageTag: 365a18f5-6561-4207-8f3f-54195c30f400
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column =
+			
+			if(FIND("/",'Table (2)'[Column1],1,0),
+			LEFT('Table (2)'[Column1],
+			SEARCH("/",'Table (2)'[Column1],1,0)-1),
+			'Table (2)'[Column1])
+		lineageTag: 60a41ef1-a24b-4fdd-84c1-493876628307
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Table (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcnRy1ncBAn0nIACxlGJ1gKJAABLRdwUBsJAzCCjFxgIA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

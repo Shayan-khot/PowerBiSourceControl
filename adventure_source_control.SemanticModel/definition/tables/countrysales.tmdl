@@ -1,0 +1,39 @@
+table countrysales
+	lineageTag: d225a1ef-7cee-4581-b897-f61c23cc92b5
+
+	column Country
+		dataType: string
+		lineageTag: 7dbae85b-f1c9-4ec2-9999-15d7765c2bb8
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: string
+		lineageTag: bd07da2c-1746-4113-8450-c114b20a57fc
+		summarizeBy: none
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpID
+		dataType: string
+		lineageTag: 31796896-17b0-471f-ba06-a3868e044b40
+		summarizeBy: none
+		sourceColumn: EmpID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition countrysales = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfLMS8lMBNKGBgYGSrE60UpGQE6ooyuQtICKGINEvIGEOVTABMgOTixNyQTSZlAxUyA7MLEksQhIm0LFzIBs99Si3MS8SiDLBCQaCwA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [EmpID = _t, Country = _t, Sales = _t])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

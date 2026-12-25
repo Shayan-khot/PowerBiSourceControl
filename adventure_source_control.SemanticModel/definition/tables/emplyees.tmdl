@@ -1,0 +1,69 @@
+table emplyees
+	lineageTag: 0b916230-0a50-43df-a0b1-3044d0e6731d
+
+	column EmpID
+		dataType: int64
+		formatString: 0
+		lineageTag: e66491e7-d243-4f03-8aec-e806996d40fb
+		summarizeBy: count
+		sourceColumn: EmpID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpName
+		dataType: string
+		lineageTag: cb856ab0-0cfa-434a-bc03-1fc0cd956ed1
+		summarizeBy: none
+		sourceColumn: EmpName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 50a192af-7419-4253-9da1-c728aaac53a7
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 758941d6-b90c-4bd9-a3aa-220dcfffc4d1
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 83426983-4dc9-4712-bee9-7fb4bd53a565
+		summarizeBy: count
+		sourceColumn: ManagerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column heirarchy = PATH(emplyees[EmpID],emplyees[ManagerID])
+		lineageTag: ae860ca4-6f20-4ed7-995e-373c19b5c64a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_present = PATHCONTAINS(emplyees[heirarchy],5)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1f772301-b00d-4e34-ad0e-e6045aad9002
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition emplyees = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("XY4/C8IwEEe/y81FaKvOdlDxD4gUp5DhsBVTvERiHPz2/hLB4ZZ778LjiDFUU0WduAQwsLoGebL/zEA87fzgGCRbGWogPce8vwCVXro1Zl3KFrYPdw9MgC4P/3AOOwlHIAAq7Pk9OLAp7QK24eQkf+BWRPVnTuXUr1/CjqPP9QNQ7XaMgg3WkrVf", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [EmpID = _t, EmpName = _t, Email = _t, Country = _t, ManagerID = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"EmpID", Int64.Type}, {"EmpName", type text}, {"Email", type text}, {"Country", type text}, {"ManagerID", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

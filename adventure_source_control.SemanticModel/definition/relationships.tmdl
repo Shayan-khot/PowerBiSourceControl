@@ -1,0 +1,47 @@
+relationship 51b2be2f-c29f-5600-4837-d1bfce70f93a
+	fromColumn: 'fact returns'.ProductKey
+	toColumn: 'dim products'.ProductKey
+
+relationship f8b4c574-69a2-b51b-929a-df917121df88
+	fromColumn: 'fact sales'.TerritoryKey
+	toColumn: 'dim territory'.SalesTerritoryKey
+
+relationship 5b34ecf1-7e35-1f79-b474-1088fa570256
+	fromColumn: 'fact returns'.TerritoryKey
+	toColumn: 'dim territory'.SalesTerritoryKey
+
+relationship 739adc69-94ca-0c4f-a711-02083e498e7e
+	fromColumn: 'fact sales'.CustomerKey
+	toColumn: 'dim customer'.CustomerKey
+
+relationship aa66ac70-19b3-62c0-52ed-8659bbebfeaf
+	fromColumn: 'fact sales'.OrderDate
+	toColumn: 'dim calendar'.date
+
+relationship 55a25b7b-ff6a-8844-44a4-792ed104abe3
+	fromColumn: 'fact returns'.ReturnDate
+	toColumn: 'dim calendar'.date
+
+relationship 8671c863-f35d-cd86-86d4-1cd6d5b4aaf0
+	fromColumn: 'dim products'.ProductSubcategoryKey
+	toColumn: 'dim subcategory'.ProductSubcategoryKey
+
+relationship 145252aa-49d0-1ab3-008e-a3e18b69e96e
+	isActive: false
+	fromColumn: 'fact sales'.StockDate
+	toColumn: 'dim calendar'.date
+
+relationship 9989a3ef-b81e-d98c-559c-134e9e192f90
+	fromColumn: 'dim subcategory'.ProductCategoryKey
+	toColumn: 'dim category'.ProductCategoryKey
+
+relationship c1f1a0bb-ce1b-aad1-b7ab-0e2b77942b12
+	fromColumn: 'fact sales'.ProductKey
+	toColumn: 'dim products'.ProductKey
+
+relationship AutoDetected_c25ddf49-0283-4397-9c63-75e50ae4d42a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: countrysales.Country
+	toColumn: emplyees.Country
+

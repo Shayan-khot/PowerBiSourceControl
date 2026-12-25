@@ -1,0 +1,65 @@
+table 'Practice Measures'
+	lineageTag: 13a4fc9d-940f-429f-9473-449e8131e392
+
+	measure 'Not Purchased in Last 6 monmth' = ```
+			
+			var end_date = CALCULATE(max('fact sales'[OrderDate]),ALL('dim calendar'[date]))
+			var start_Date = EDATE(end_date,-6)
+			var customer_grouped = 
+			SUMMARIZE('fact sales',
+			'fact sales'[CustomerKey],
+			"lastorder",CALCULATE(max('fact sales'[OrderDate]),ALL('dim calendar')))
+			RETURN
+			COUNTROWS(
+			    FILTER(customer_grouped,
+			    [lastorder] < start_Date
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 46c8cbc9-6058-4f26-a5fc-d30681a6768a
+
+	measure 'rolling 3 month sales' =
+			
+			CALCULATE(
+			    [sales iterator],
+			    DATESINPERIOD(
+			        'dim calendar'[date],max('dim calendar'[date]),-3,MONTH)
+			)
+		lineageTag: 0050cf8d-0bc6-453b-b8cc-a7b0153430a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'running sales total' =
+			
+			var currentdate = max('fact sales'[OrderDate])
+			RETURN
+			CALCULATE(
+			    [sales iterator],
+			    FILTER(
+			        ALL('dim calendar'[date]),
+			        'dim calendar'[date] <= currentdate)
+			)
+		lineageTag: c9d5c794-b688-474d-b6f9-a9694652f16b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 9da8ab49-6a07-4ebc-919f-08be49d4ddd0
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Practice Measures' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

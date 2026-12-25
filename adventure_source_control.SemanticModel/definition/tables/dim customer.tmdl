@@ -1,0 +1,194 @@
+table 'dim customer'
+	lineageTag: ac6a297b-de61-4ada-bacb-0dc87d01fbfd
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 44e6b780-116d-4eec-9726-5b04c9e10bb4
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prefix
+		dataType: string
+		isHidden
+		lineageTag: 64e77e9d-3fb5-4d25-80c7-ee830a3bc03e
+		summarizeBy: none
+		sourceColumn: Prefix
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		isHidden
+		lineageTag: 08280ac1-5ef7-4560-ad62-ace7a6076aa4
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		isHidden
+		lineageTag: 2fd939dc-4322-45f0-993d-f2b526597ce9
+		summarizeBy: none
+		sourceColumn: LastName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1693160d-fa46-458b-8951-62affd69bc01
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: c25d6cf6-3e32-4b7d-ba9f-27d8d5cd5bd3
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 8c77000b-a644-4216-b352-cd9b2849123f
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		lineageTag: 17c4fbf7-3664-45bb-83a2-d156551b2132
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: d84051f7-c3e9-4c96-b40b-4452c8fe551d
+		summarizeBy: none
+		sourceColumn: AnnualIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalChildren
+		dataType: int64
+		formatString: 0
+		lineageTag: 7beea11d-4947-4053-a858-aca12b9e1bab
+		summarizeBy: none
+		sourceColumn: TotalChildren
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 20d23eeb-093d-46d7-9833-515b39eeaad1
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeOwner
+		dataType: string
+		lineageTag: b2db33fc-a2c5-492b-9f14-66bf2333995b
+		summarizeBy: none
+		sourceColumn: HomeOwner
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_parent = IF('dim customer'[TotalChildren] > 0,"Yes","No")
+		lineageTag: 379b6e89-4464-4848-9321-3a090dd28107
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name' = 'dim customer'[Prefix] & " " & 'dim customer'[FirstName] & " " & 'dim customer'[LastName]
+		lineageTag: f37be24e-4d77-41da-8395-874d118826e3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Tag' =
+			
+			// IF('dim customer'[AnnualIncome] >= 100000,"High-Income",
+			// IF('dim customer'[AnnualIncome] >= 50000,"Mid-Income","Low-Income"))
+			SWITCH(
+			    TRUE(),
+			    'dim customer'[AnnualIncome] >= 100000 , "High Income Male",
+			    'dim customer'[AnnualIncome] >= 50000,"Mid Income",
+			    "Low Income")
+		lineageTag: 924f0bd1-23cc-4ab1-83a3-d0bebb27d09b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: string
+		lineageTag: 5b8601e4-acbe-41e6-b302-ddfe3710b710
+		summarizeBy: none
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Education Category' =
+			
+			SWITCH(
+			    TRUE(),
+			    'dim customer'[EducationLevel] IN {"High School","Partial High Scool"},"High School",
+			    'dim customer'[EducationLevel] = "Bachelors" || 'dim customer'[EducationLevel] = "Partial College","Undergrad",
+			    "Graduate"
+			)
+		lineageTag: 23c2a4b6-3d87-4aee-96e5-3af5ecb2e9ba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column username =
+			
+			var postion = SEARCH("@",'dim customer'[EmailAddress],1,0)
+			RETURN
+			LEFT('dim customer'[EmailAddress],postion - 1 )
+		lineageTag: 70f07c4d-0cb8-41b3-8c0a-9ca7a603e432
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age = DATEDIFF('dim customer'[BirthDate],TODAY(),YEAR)
+		formatString: 0
+		lineageTag: 6408b191-6b77-4759-862e-4f498f6553f9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dim customer' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\saiyy\Downloads\PowerBi-Course\AdventureWorks Raw Data\AdventureWorks Customer Lookup.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"Prefix", type text}, {"FirstName", type text}, {"LastName", type text}, {"BirthDate", type date}, {"MaritalStatus", type text}, {"Gender", type text}, {"EmailAddress", type text}, {"AnnualIncome", Int64.Type}, {"TotalChildren", Int64.Type}, {"EducationLevel", type text}, {"Occupation", type text}, {"HomeOwner", type text}}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Changed Type", {"CustomerKey"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Errors", each [CustomerKey] <> null and [CustomerKey] <> "")
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

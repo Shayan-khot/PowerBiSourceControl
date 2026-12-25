@@ -1,0 +1,116 @@
+table 'Measure Table'
+	lineageTag: 3af77d93-4236-46ef-b4de-ec8f29a21993
+
+	measure qty = sum('fact sales'[OrderQuantity])
+		formatString: 0
+		lineageTag: 35605854-aac0-4ecb-a562-52dbef32f5c9
+
+	measure 'return rate' = DIVIDE([ret qty],[qty],0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0c86185d-52a1-459a-8c40-a22af8ea8b93
+
+	measure 'ret qty' = sum('fact returns'[ReturnQuantity])
+		formatString: 0
+		lineageTag: 68c8e2fb-8d4b-4715-9a8d-8584da437612
+
+	measure 'Active Customers' = DISTINCTCOUNT('fact sales'[CustomerKey])
+		formatString: 0
+		lineageTag: 8592f744-5c3c-4607-a374-58d980def817
+
+	measure Orders = DISTINCTCOUNT('fact sales'[OrderNumber])
+		formatString: 0
+		lineageTag: c3ec975f-33d8-4450-8636-b7fec9a54aa3
+
+	measure 'mom sales growth' =
+			
+			DIVIDE([sales iterator]-[previous month sales],[previous month sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f5a9d585-bf28-4a84-accc-e7f061e7ada6
+
+	measure profit =
+			
+			var cost = SUMX('fact sales',
+			RELATED('dim products'[ProductCost]) * 'fact sales'[OrderQuantity])
+			RETURN
+			[sales iterator] - cost
+		lineageTag: 8629fd0b-d806-482c-ad82-93ceac23de67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Sales Category' = ```
+			
+			var OvCatSales = 
+			CALCULATE([profit],ALL('dim category'[CategoryName]))
+			RETURN
+			DIVIDE([profit],OvCatSales,0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e7fd19c2-b604-4dc6-8f1b-f0af38df7399
+
+	measure 'Rank Sales' =
+			
+			
+			RANKX(ALL('dim products'[ProductName]),[profit],,DESC,Dense)
+		formatString: 0
+		lineageTag: 1b15181f-eac5-4fad-b964-ff9cf6e47c5d
+
+	measure 'na sales' =
+			
+			CALCULATE([profit],
+			FILTER('dim territory','dim territory'[Continent] IN {"North America","Pacific"})
+			)
+		lineageTag: 6d01843f-4fa0-48d0-907d-541de06c848b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'sales iterator' =
+			
+			SUMX('fact sales',
+			RELATED('dim products'[ProductPrice]) * 'fact sales'[OrderQuantity])
+		lineageTag: abfe6e42-3723-4d5f-8162-c9a37ec31b36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'previous month sales' =
+			
+			CALCULATE(
+			    [sales iterator],
+			    PREVIOUSMONTH('dim calendar'[date])
+			)
+		lineageTag: 0a444ca3-f995-4774-ac6a-5f43224ca2e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'prev year sales' =
+			
+			CALCULATE(
+			    [sales iterator],
+			    SAMEPERIODLASTYEAR('dim calendar'[date]))
+		lineageTag: c54eaf61-7c2b-46d6-a29a-93c7a64a72d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Growth' =
+			
+			DIVIDE(
+			    [sales iterator] - [prev year sales],[prev year sales],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 23f90f6e-6b06-461e-8c00-6719e626a5e6
+
+	column Column
+		formatString: 0
+		lineageTag: b37d9bd8-83ef-491a-82ef-f5eb206182a7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measure Table' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 70ca9135eb89487684723a3190b15836
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

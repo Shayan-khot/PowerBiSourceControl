@@ -1,0 +1,51 @@
+table Agg
+	lineageTag: 921bf114-480f-49bb-bd44-fb513ddad0f4
+
+	column CategoryName
+		lineageTag: 246fe192-acfd-46e6-8d2a-4ea88c155562
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dim category[CategoryName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		lineageTag: da4d339b-c2e5-4a5f-8565-4fcdb56b6e78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dim products[ProductName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty
+		formatString: 0
+		lineageTag: d7213ed4-0cd5-4792-9d8c-6b0a45402ec7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [qty]
+
+		annotation SummarizationSetBy = Automatic
+
+	column rans =
+			
+			RANKX(
+			    CALCULATETABLE(Agg,ALLEXCEPT(Agg,Agg[CategoryName])),Agg[qty],,DESC,Dense)
+		formatString: 0
+		lineageTag: 44e3cc6d-9c1c-4d83-9e71-72b9bfe766c0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Agg = calculated
+		mode: import
+		source =
+				
+				SUMMARIZE(
+				    'fact sales',
+				    'dim category'[CategoryName],
+				    'dim products'[ProductName],
+				    "qty",sum('fact sales'[OrderQuantity])
+				)
+
+	annotation PBI_Id = 19426e6783a64a62b437640ce6e69174
+

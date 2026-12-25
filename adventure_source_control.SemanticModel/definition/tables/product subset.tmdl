@@ -1,0 +1,33 @@
+table 'product subset'
+	lineageTag: fdef1f5e-fba6-4b69-b2f9-510e601ccfef
+
+	column 'dim products_ProductName'
+		lineageTag: 38f12e6b-bd5e-4ea0-ae27-e41b174e5ce3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: dim products[ProductName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dim products_ProductPrice'
+		lineageTag: df4ad53b-d4d5-4de8-b455-65230b45c18d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: dim products[ProductPrice]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'product subset' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				FILTER('dim products',
+				LEFT('dim products'[ProductName],1) = "S" && 'dim products'[ProductPrice] > 10),
+				'dim products'[ProductName],
+				'dim products'[ProductPrice])
+
+	annotation PBI_Id = 25cb51d8e3214237978985b4ee66d032
+

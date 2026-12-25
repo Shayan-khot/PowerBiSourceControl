@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "adventure_source_control"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d594ef42-aa51-40a3-b9f9-730181e28e69"
+  }
+}
